@@ -42,5 +42,6 @@ class Human # rubocop:disable Layout/EmptyLineAfterMagicComment,Style/Documentat
   def display_feedback(feedback)
     puts '---FeedBack---'
     feedback.each { |key, val| print "#{key} : #{val}\t" }
+    puts
   end
 end
