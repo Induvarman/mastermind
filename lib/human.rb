@@ -1,11 +1,15 @@
-class Human 
-  def make_code(colors, csize = 4)
-    # wait
-  end 
+# frozen_string_literal: true
+class Human # rubocop:disable Layout/EmptyLineAfterMagicComment,Style/Documentation
+  def initialize(clength)
+    @clength = clength
+  end
+
+  def make_code(colors)
+    choose_code(colors)
+  end
 
   def break_code(colors, feedback)
-    choose_code
-
+    choose_code(colors, feedback: feedback)
   end
 
   private
@@ -17,13 +21,12 @@ class Human
     end
   end
 
-  def choose_code(colors, clength = 4)
-    raise ArgumentError, 'colors must not be empty' if colors.empty?
-
+  def choose_code(colors, feedback: nil)
     display_code(colors)
+    display_feedback(feedback) if feedback
     puts 'Choose Colors By their Index:'
 
-    Array.new(clength) { |position| prompt_color(colors, position) }
+    Array.new(@clength) { |position| prompt_color(colors, position) }
   end
 
   def prompt_color(colors, position)
@@ -34,5 +37,10 @@ class Human
 
       puts "Enter a number between 1 and #{colors.size}."
     end
+  end
+
+  def display_feedback(feedback)
+    puts '---FeedBack---'
+    feedback.each { |key, val| print "#{key} : #{val}\t" }
   end
 end
