@@ -8,8 +8,8 @@ class Human # rubocop:disable Layout/EmptyLineAfterMagicComment,Style/Documentat
     choose_code(colors)
   end
 
-  def break_code(colors, feedback)
-    choose_code(colors, feedback: feedback)
+  def break_code(colors:, feedback: nil, guesses: nil)
+    choose_code(colors, feedback, guesses)
   end
 
   private
@@ -21,9 +21,10 @@ class Human # rubocop:disable Layout/EmptyLineAfterMagicComment,Style/Documentat
     end
   end
 
-  def choose_code(colors, feedback: nil)
+  def choose_code(colors, feedback, guesses)
     display_code(colors)
     display_feedback(feedback) if feedback
+    puts "No. of guesses left: #{guesses}" if guesses
     puts 'Choose Colors By their Index:'
 
     Array.new(@clength) { |position| prompt_color(colors, position) }
