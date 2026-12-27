@@ -1,3 +1,6 @@
+require_relative 'human'
+require_relative 'computer'
+
 class Game
   DEFAULT_COLORS = %w[red blue green yellow orange purple].freeze
   attr_reader :colors, :max_turns
@@ -9,17 +12,18 @@ class Game
     @max_turns = max_turns
   end
 
-  def start_game
+  def start_game # rubocop:disable Metrics/MethodLength
     secret_code = @codemaker.make_code(colors: colors)
-    feedback = nil
+    current_feedback = nil
     guesses = @max_turns
     loop do
-      guess_code = @codebreaker.break_code(colors: colors, feedback: feedback, guesses: guesses)
-      feedback = feedback(secret_code, guess_code)
+      guess_code = @codebreaker.break_code(colors: colors, guesses: guesses)
+      current_feedback = feedback(secret_code, guess_code)
+      display_feedback(current_feedback)
       guesses -= 1
-      break if win?(feedback) || lose?(guesses)
+      break if win?(current_feedback) || lose?(guesses)
     end
-    declare_winner(feedback)
+    declare_winner(current_feedback)
   end
 
   private
@@ -68,4 +72,15 @@ class Game
       end
     end
   end
+
+  def display_feedback(feedback)
+    puts "\n---FeedBack---"
+    feedback.each { |key, val| print "#{key} : #{val}\t" }
+    puts
+  end
 end
+
+game = Game.new(
+  codemaker: Computer.new,
+  codebreaker: Human.new, 
+).start_game
