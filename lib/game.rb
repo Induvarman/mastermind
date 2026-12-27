@@ -10,15 +10,35 @@ class Game
   end
 
   def start_game
-    secret_code = @codemaker.make_code(colors)
+    secret_code = @codemaker.make_code(colors: colors)
     feedback = nil
+    guesses = @max_turns
     loop do
-      guess = @codebreaker.break_code(colors, feedback: feedback)
-      feedback = feedback(secret_code, guess)
+      guess_code = @codebreaker.break_code(colors: colors, feedback: feedback, guesses: guesses)
+      feedback = feedback(secret_code, guess_code)
+      guesses -= 1
+      break if win?(feedback) || lose?(guesses)
     end
+    declare_winner(feedback)
   end
 
   private
+
+  def win?(feedback)
+    true if feedback[:black] == 4
+  end
+
+  def lose?(guesses)
+    true if guesses.zero?
+  end
+
+  def declare_winner(feedback)
+    if win?(feedback)
+      puts "#{@codebreaker.class} Won!"
+    else
+      puts "#{@codemaker.class} Won!"
+    end
+  end
 
   def feedback(secret_code, guess_code)
     feedback = { black: 0, white: 0 }
