@@ -5,11 +5,17 @@ class Human # rubocop:disable Layout/EmptyLineAfterMagicComment,Style/Documentat
   end
 
   def make_code(colors:)
-    choose_code(colors)
+    puts 'Make your secret code!'
+    secret_code = choose_code(colors)
+    puts 'Secret code created!'
+    secret_code
   end
 
   def break_code(colors:, guesses: nil)
-    choose_code(colors, guesses)
+    puts "\nBreak the code!"
+    guess_code = choose_code(colors, guesses)
+    puts "Your chosen code: #{guess_code.join(', ')}"
+    guess_code
   end
 
   private
@@ -26,9 +32,7 @@ class Human # rubocop:disable Layout/EmptyLineAfterMagicComment,Style/Documentat
     puts "\nNo. of guesses left: #{guesses}" if guesses
     puts 'Choose Colors By their Index:'
 
-    code = Array.new(@clength) { |position| prompt_color(colors, position) }
-    puts "Your chosen code: #{code.join(', ')}"
-    code
+    Array.new(@clength) { |position| prompt_color(colors, position) }
   end
 
   def prompt_color(colors, position)
