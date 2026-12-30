@@ -17,7 +17,7 @@ class Game
     current_feedback = nil
     guesses = @max_turns
     loop do
-      guess_code = @codebreaker.break_code(colors: colors, guesses: guesses)
+      guess_code = @codebreaker.break_code(colors: colors, guesses: guesses, feedback: current_feedback)
       current_feedback = feedback(secret_code, guess_code)
       display_feedback(current_feedback)
       guesses -= 1
@@ -82,5 +82,5 @@ end
 
 game = Game.new(
   codemaker: Computer.new,
-  codebreaker: Human.new, 
+  codebreaker: Computer.new, 
 ).start_game
