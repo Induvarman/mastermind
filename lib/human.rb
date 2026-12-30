@@ -11,7 +11,7 @@ class Human # rubocop:disable Layout/EmptyLineAfterMagicComment,Style/Documentat
     secret_code
   end
 
-  def break_code(colors:, guesses: nil)
+  def break_code(colors:, guesses: nil, **)
     puts "\nBreak the code!"
     guess_code = choose_code(colors, guesses)
     puts "Your chosen code: #{guess_code.join(', ')}"
