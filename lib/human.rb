@@ -1,13 +1,15 @@
-# frozen_string_literal: true
-class Human # rubocop:disable Layout/EmptyLineAfterMagicComment,Style/Documentation
-  def initialize(clength = 4)
-    @clength = clength
+class Human # rubocop:disable Style/Documentation
+  attr_reader :name
+
+  def initialize(name = 'Player')
+    @name = name
+    @clength = 4
   end
 
   def make_code(colors:)
     puts 'Make your secret code!'
     secret_code = choose_code(colors)
-    puts 'Secret code created!'
+    puts "\nSecret code created!"
     secret_code
   end
 
@@ -30,7 +32,7 @@ class Human # rubocop:disable Layout/EmptyLineAfterMagicComment,Style/Documentat
   def choose_code(colors, guesses = nil)
     display_code(colors)
     puts "\nNo. of guesses left: #{guesses}" if guesses
-    puts 'Choose Colors By their Index:'
+    puts "\nChoose Colors By their Index:"
 
     Array.new(@clength) { |position| prompt_color(colors, position) }
   end
